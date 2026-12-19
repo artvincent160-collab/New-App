@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nocturne — Dark Studio Music Player</title>
+  <meta name="description" content="Late-night discovery. Cloud-synced playlists. Stream 30-second studio previews, shape your Up Next queue, and keep favorites synced across devices." />
+  <meta name="theme-color" content="#0A0B0F" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-orb orb-coral" aria-hidden="true"></div>
+  <div class="ambient-orb orb-mint" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Nocturne Home">
+        <img src="assets/icon.jpg" alt="Nocturne icon" class="brand-icon" />
+        <span class="brand-name">Nocturne</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#preview">Preview</a>
+        <a href="#features">Features</a>
+        <a href="#studio">Design</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#preview">Listen Now</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="pill pill-mint">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>ONLINE PREVIEWS &middot; CLOUD SYNC</span>
+          </div>
+          <h1 class="hero-title">
+            Late-night discovery.<br />
+            <span class="accent-text">Cloud-synced</span> playlists.
+          </h1>
+          <p class="hero-subtitle">
+            An Android music player engineered with a dark studio obsidian aesthetic, real-time online track previews, full Up Next queue control, and private multi-device library sync.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#preview">Try Live Previews</a>
+            <a class="btn btn-ghost" href="#features">Explore Features</a>
+          </div>
+          <div class="hero-metrics">
+            <div class="metric">
+              <span class="metric-val mono">30S</span>
+              <span class="metric-label">Studio previews</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric">
+              <span class="metric-val mono">REALTIME</span>
+              <span class="metric-label">Firestore cloud sync</span>
+            </div>
+            <div class="metric-divider" aria-hidden="true"></div>
+            <div class="metric">
+              <span class="metric-val mono">ZERO KEY</span>
+              <span class="metric-label">Public catalog API</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img src="assets/hero.jpg" alt="Obsidian vinyl disc with glowing coral and mint soundwaves" class="hero-img" />
+            <div class="hero-frame-vignette" aria-hidden="true"></div>
+            <div class="floating-badge">
+              <div class="eq-bars" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div>
+                <div class="badge-title">Mastering Console Palette</div>
+                <div class="badge-sub mono">#0A0B0F &middot; #FF6B4A &middot; #38E1B8</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Live Preview Section -->
+    <section id="preview" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow mono">INTERACTIVE WEB DECK</span>
+          <h2>Test Nocturne&rsquo;s live catalog right here.</h2>
+          <p class="section-sub">Pick a vibe or search any artist to stream real 30-second HTTPS previews straight from the same public catalog powering the Android app.</p>
+        </div>
+
+        <div class="deck-card">
+          <div class="deck-controls">
+            <div class="genre-chips" id="genreChips" role="tablist" aria-label="Genres"></div>
+            <form class="search-form" id="searchForm">
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search songs, artists, or albums..."
+                aria-label="Search tracks"
+              />
+              <button type="submit" class="btn btn-primary btn-sm">Search</button>
+            </form>
+          </div>
+
+          <div class="now-deck" id="nowDeck">
+            <img id="deckCover" src="assets/cover.jpg" alt="Current track artwork" class="deck-cover" />
+            <div class="deck-meta">
+              <div class="deck-tag mono" id="deckTag">READY TO PLAY</div>
+              <div class="deck-title" id="deckTitle">Select any track below</div>
+              <div class="deck-artist" id="deckArtist">30-second studio audio preview</div>
+              <div class="deck-progress-wrap">
+                <span class="mono time-label" id="timeCurrent">0:00</span>
+                <input
+                  type="range"
+                  id="progressSlider"
+                  class="progress-slider"
+                  min="0"
+                  max="100"
+                  value="0"
+                  aria-label="Seek preview"
+                />
+                <span class="mono time-label" id="timeTotal">0:30</span>
+              </div>
+            </div>
+            <div class="deck-transport">
+              <button type="button" class="icon-btn" id="prevBtn" aria-label="Previous track">&#9198;</button>
+              <button type="button" class="play-btn" id="playPauseBtn" aria-label="Play or pause">&#9654;</button>
+              <button type="button" class="icon-btn" id="nextBtn" aria-label="Next track">&#9197;</button>
+            </div>
+          </div>
+
+          <div class="status-msg" id="statusMsg" role="status"></div>
+          <div class="track-list" id="trackList" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bento Features Section -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow mono">CORE ARCHITECTURE</span>
+          <h2>Built like hardware. Synced to the cloud.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card bento-wide">
+            <span class="bento-label mono accent-coral">DISCOVER &amp; STREAM</span>
+            <h3>Instant Online Catalog</h3>
+            <p>Browse curated mood shelves across Synthwave, Lo-Fi, Indie, Late Jazz, R&amp;B, Electronic, and Acoustic with debounced real-time search, high-resolution album art, and managed audio focus.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-label mono accent-mint">CLOUD SYNC</span>
+            <h3>Private Firestore Library</h3>
+            <p>Sign in with Google to sync liked tracks and custom playlists in real time under strict per-user security rules.</p>
+          </article>
+
+          <article class="bento-card">
+            <span class="bento-label mono accent-coral">QUEUE ENGINE</span>
+            <h3>Up Next Control</h3>
+            <p>Play Next, append to queue, jump to any track, reorder items up or down, shuffle, and cycle Off / All / One repeat modes.</p>
+          </article>
+
+          <article class="bento-card bento-wide">
+            <span class="bento-label mono accent-mint">ADAPTIVE COMPOSE UI</span>
+            <h3>Fluid on Phones, Foldables &amp; Tablets</h3>
+            <p>Edge-to-edge layout switching seamlessly between a bottom navigation bar on handhelds and a side navigation rail on expanded displays, with 48dp touch targets and tabular JetBrains Mono timestamps.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Visual Showcase Split -->
+    <section id="studio" class="section">
+      <div class="container showcase-grid">
+        <div class="showcase-art-pair">
+          <img src="assets/cover.jpg" alt="Brushed obsidian vinyl cover art" class="showcase-img img-back" />
+          <img src="assets/empty.jpg" alt="Glassmorphic vinyl sleeves illustration" class="showcase-img img-front" />
+        </div>
+        <div class="showcase-copy">
+          <span class="eyebrow mono">VISUAL IDENTITY</span>
+          <h2>Quiet shadows. Electric precision.</h2>
+          <p>
+            Every screen balances deep velvet obsidian surfaces with hairline borders and deliberate pops of electric amber-coral and luminous cyan-mint—paired with <strong>Space Grotesk</strong> headings, <strong>Inter</strong> UI copy, and jitter-free <strong>JetBrains Mono</strong> timers.
+          </p>
+          <ul class="spec-list">
+            <li><span class="mono">CANVAS</span><span>Obsidian #0A0B0F &amp; Studio Slate #13151C</span></li>
+            <li><span class="mono">ACCENTS</span><span>Electric Coral #FF6B4A &amp; Luminous Mint #38E1B8</span></li>
+            <li><span class="mono">AUTH</span><span>Google Sign-In via Jetpack Credential Manager</span></li>
+            <li><span class="mono">PLATFORM</span><span>Android (Kotlin &middot; Jetpack Compose &middot; Material 3)</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="brand">
+        <img src="assets/icon.jpg" alt="Nocturne icon" class="brand-icon small" />
+        <span class="brand-name">Nocturne</span>
+      </div>
+      <p class="footer-note">Online previews provided by the public iTunes Search API. Personal playlists remain isolated per Google account.</p>
+      <a href="#top" class="footer-link mono">BACK TO TOP &uarr;</a>
+    </div>
+  </footer>
+
+  <audio id="audioPlayer" preload="none"></audio>
+  <script src="app.js"></script>
+</body>
+</html>

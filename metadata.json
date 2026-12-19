@@ -1,0 +1,6 @@
+{
+  "name": "Nocturne",
+  "description": "Dark studio obsidian music player with online streaming previews, queue management, and cloud-synced playlists and favorites.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
